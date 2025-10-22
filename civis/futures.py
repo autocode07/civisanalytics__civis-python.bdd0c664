@@ -151,14 +151,6 @@ class CivisFuture(PollableResult):
     def job_id(self):
         return self.poller_args[0]
 
-    @property
-    def run_id(self):
-        try:
-            return self.poller_args[1]
-        except IndexError:
-            # when poller function has job_id only but not run_id
-            return None
-
     def cleanup(self):
         with self._condition:
             super().cleanup()

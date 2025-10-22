@@ -479,6 +479,10 @@ class JobSubmissionError(Exception):
 
 def _robust_pickle_download(output_file_id, client=None,
                             n_retries=5, delay=0.0):
+    n_failed = 0
+    retry_exc = (requests.HTTPError,
+                 requests.ConnectionError,
+                 requests.ConnectTimeout)
     """Download and deserialize the result from output_file_id
 
     Retry network errors `n_retries` times with `delay` seconds between calls
@@ -503,11 +507,6 @@ def _robust_pickle_download(output_file_id, client=None,
     --------
     cloudpickle.load
     """
-    client = client or civis.APIClient()
-    retry_exc = (requests.HTTPError,
-                 requests.ConnectionError,
-                 requests.ConnectTimeout)
-    n_failed = 0
     while True:
         buffer = BytesIO()
         try:
@@ -524,6 +523,7 @@ def _robust_pickle_download(output_file_id, client=None,
         else:
             buffer.seek(0)
             return cloudpickle.load(buffer)
+    client = client or civis.APIClient()
 
 
 def _robust_file_to_civis(buf, name, client=None, n_retries=5,

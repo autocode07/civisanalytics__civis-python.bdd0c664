@@ -220,18 +220,6 @@ def split_method_params(params):
     body_params = []
     query_params = []
     path_params = []
-    for param in params:
-        name = param["name"]
-        if param["required"]:
-            args.append(name)
-        else:
-            optional_args.append(name)
-        if param["in"] == "body":
-            body_params.append(name)
-        elif param["in"] == "query":
-            query_params.append(name)
-        elif param["in"] == "path":
-            path_params.append(name)
     return args, optional_args, body_params, query_params, path_params
 
 

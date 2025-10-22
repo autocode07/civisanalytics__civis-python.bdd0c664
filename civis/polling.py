@@ -46,7 +46,7 @@ class _ResultPollingThread(threading.Thread):
                 self.finished.set()
 
 
-class PollableResult(CivisAsyncResultBase):
+class PollableResult():
     """A class for tracking pollable results.
 
     This class will begin polling immediately upon creation, and poll for
